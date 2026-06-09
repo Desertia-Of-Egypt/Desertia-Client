@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+
+@layer components {
+  .section-label {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-cream-400 bg-cream-400/10 px-4 py-2 rounded-full mb-4;
+  }
+  .section-title {
+    @apply font-heading font-bold text-3xl md:text-4xl text-night-900 mb-3 leading-tight;
+  }
+  .section-title-white {
+    @apply font-heading font-bold text-3xl md:text-4xl text-white mb-3 leading-tight;
+  }
+  .section-subtitle {
+    @apply text-base text-night-600 max-w-xl mx-auto;
+  }
+  .section-subtitle-white {
+    @apply text-base text-white/60 max-w-xl mx-auto;
+  }
+}
+
+/* Fade in animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Star twinkle */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+.star-twinkle {
+  animation: twinkle 3s infinite;
+}
+
+/* Map pulse */
+@keyframes mapPulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.map-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  animation: mapPulse 2s infinite;
+}
