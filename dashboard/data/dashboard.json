@@ -1,0 +1,61 @@
+{
+  "overview": {
+    "totalTourists": 142850,
+    "totalRevenue": 8743200,
+    "totalBookings": 31420,
+    "touristsChange": 12.4,
+    "revenueChange": 18.7,
+    "bookingsChange": 9.2
+  },
+
+  "monthlyVisitors": {
+    "labels": ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    "data":   [8200, 9100, 13400, 15200, 11800, 7600, 6300, 7100, 12500, 17800, 14200, 9650]
+  },
+
+  "activeUsersPerDay": {
+    "labels": ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+    "data":   [420, 510, 480, 630, 720, 980, 860]
+  },
+
+  "revenuePerMonth": {
+    "labels": ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    "data":   [520000, 610000, 890000, 1020000, 780000, 430000, 360000, 410000, 760000, 1150000, 920000, 890000]
+  },
+
+  "bookingDistribution": {
+    "labels": ["Luxury Camp", "Eco Lodge", "Traditional Camp", "Hotel", "Guided Tour"],
+    "data":   [8420, 6830, 5210, 4760, 6200]
+  },
+
+  "topDestinations": {
+    "labels": ["Siwa Oasis", "White Desert", "Sinai Mountains", "Black Desert", "Great Sand Sea", "Gilf Kebir"],
+    "visitors":  [38400, 32100, 27800, 19600, 14200, 10750],
+    "revenue":   [2140000, 1980000, 1560000, 980000, 710000, 480000],
+    "rating":    [4.8, 4.9, 4.8, 4.7, 4.9, 4.5]
+  },
+
+  "seasonalTrends": {
+    "labels": ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    "tourists2024": [8200, 9100, 13400, 15200, 11800, 7600, 6300, 7100, 12500, 17800, 14200, 9650],
+    "tourists2023": [6800, 7400, 11200, 12900, 9600, 6100, 5200, 5900, 10400, 15100, 12000, 8200]
+  },
+
+  "mapDestinations": [
+    { "name": "Siwa Oasis",      "lat": 29.2,  "lng": 25.5,  "tourists": 38400, "color": "#C9A84C" },
+    { "name": "White Desert",    "lat": 27.3,  "lng": 27.9,  "tourists": 32100, "color": "#E8C878" },
+    { "name": "Sinai Mountains", "lat": 28.5,  "lng": 34.0,  "tourists": 27800, "color": "#A8873A" },
+    { "name": "Black Desert",    "lat": 28.0,  "lng": 28.5,  "tourists": 19600, "color": "#6B5740" },
+    { "name": "Great Sand Sea",  "lat": 26.0,  "lng": 26.5,  "tourists": 14200, "color": "#D4A043" },
+    { "name": "Gilf Kebir",      "lat": 23.5,  "lng": 26.0,  "tourists": 10750, "color": "#8B6914" }
+  ],
+
+  "recentBookings": [
+    { "id": "BK-5841", "tourist": "Ahmed Hassan",    "destination": "White Desert",    "type": "Luxury Camp",     "date": "2026-06-12", "amount": 850,  "status": "confirmed" },
+    { "id": "BK-5840", "tourist": "Sarah Mitchell",  "destination": "Siwa Oasis",      "type": "Eco Lodge",       "date": "2026-06-12", "amount": 1200, "status": "confirmed" },
+    { "id": "BK-5839", "tourist": "Omar Khalil",     "destination": "Sinai Mountains", "type": "Guided Tour",     "date": "2026-06-11", "amount": 640,  "status": "pending"   },
+    { "id": "BK-5838", "tourist": "Emma Larsson",    "destination": "Black Desert",    "type": "Traditional Camp","date": "2026-06-11", "amount": 420,  "status": "confirmed" },
+    { "id": "BK-5837", "tourist": "Yusuf Al-Rashid", "destination": "Great Sand Sea",  "type": "Luxury Camp",     "date": "2026-06-10", "amount": 1500, "status": "confirmed" },
+    { "id": "BK-5836", "tourist": "Lena Fischer",    "destination": "Siwa Oasis",      "type": "Hotel",           "date": "2026-06-10", "amount": 780,  "status": "cancelled" }
+  ]
+}

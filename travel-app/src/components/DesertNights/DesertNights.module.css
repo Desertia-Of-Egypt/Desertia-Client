@@ -1,0 +1,63 @@
+.section {
+  padding: 80px 0;
+  background: #0B1A22;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.7) 100%, transparent),
+    radial-gradient(1px 1px at 30% 10%, rgba(255,255,255,.5) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 50% 15%, #fff 100%, transparent),
+    radial-gradient(1px 1px at 65% 25%, rgba(255,255,255,.6) 100%, transparent),
+    radial-gradient(1px 1px at 80% 12%, rgba(255,255,255,.8) 100%, transparent),
+    radial-gradient(1px 1px at 90% 30%, rgba(255,255,255,.4) 100%, transparent),
+    radial-gradient(1px 1px at 20% 50%, rgba(255,255,255,.3) 100%, transparent),
+    radial-gradient(1px 1px at 70% 55%, rgba(255,255,255,.5) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 40% 70%, rgba(255,255,255,.6) 100%, transparent),
+    radial-gradient(1px 1px at 85% 65%, rgba(255,255,255,.4) 100%, transparent),
+    radial-gradient(1px 1px at 55% 80%, rgba(255,255,255,.3) 100%, transparent),
+    radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,.5) 100%, transparent);
+  position: relative;
+}
+
+.header { text-align: center; margin-bottom: 48px; }
+.icon { font-size: 2.5rem; margin-bottom: 16px; }
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  color: #fff; margin-bottom: 14px;
+}
+.sub {
+  color: rgba(255,255,255,.6);
+  font-size: 1rem; max-width: 600px; margin: 0 auto;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--r-lg);
+  padding: 28px 24px;
+  backdrop-filter: blur(8px);
+  transition: background var(--ease), transform var(--ease);
+}
+.card:hover {
+  background: rgba(255,255,255,.1);
+  transform: translateY(-4px);
+}
+.cardIconBox {
+  width: 52px; height: 52px;
+  background: var(--gold);
+  border-radius: var(--r-md);
+  display: grid; place-items: center;
+  font-size: 1.4rem; margin-bottom: 18px;
+}
+.cardName {
+  font-family: var(--font-display);
+  font-size: 1.2rem; color: #fff; margin-bottom: 8px;
+}
+.cardDesc { font-size: 0.88rem; color: rgba(255,255,255,.55); line-height: 1.6; }

@@ -1,0 +1,52 @@
+.wrap {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 900;
+}
+[dir='rtl'] .wrap { flex-direction: row-reverse; }
+
+.btn {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: none;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform var(--ease), box-shadow var(--ease);
+  pointer-events: all;
+}
+.btn:hover { transform: scale(1.1); }
+
+.notifBtn {
+  background: var(--gold);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+  position: relative;
+}
+.badge {
+  position: absolute;
+  top: -2px; right: -2px;
+  background: #EF4444;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--bg-page);
+}
+
+.planBtn {
+  background: var(--text-900);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+[data-theme='dark'] .planBtn { background: var(--bg-surface); }

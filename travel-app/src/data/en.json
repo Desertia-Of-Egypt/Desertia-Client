@@ -1,0 +1,101 @@
+{
+  "nav": {
+    "home": "Home",
+    "explore": "Explore",
+    "planTrip": "Plan Trip",
+    "hiddenGems": "Hidden Gems",
+    "stays": "Stays",
+    "experiences": "Experiences",
+    "payments": "Payments",
+    "signIn": "Sign In",
+    "getStarted": "Get Started"
+  },
+  "hero": {
+    "eyebrow": "Cinematic Desert Experiences",
+    "title1": "Discover",
+    "title2": "Desertia",
+    "subtitle": "Immerse yourself in authentic Bedouin culture, luxury eco-camps, and breathtaking safaris across Egypt's hidden sands.",
+    "btnPrimary": "Begin Expedition",
+    "btnSecondary": "Design Journey",
+    "stat1Val": "15+",
+    "stat1Label": "Deserts",
+    "stat2Val": "50+",
+    "stat2Label": "Eco·Camps",
+    "stat3Val": "4.9",
+    "stat3Label": "Rating"
+  },
+  "mood": {
+    "eyebrow": "Choose Your Journey",
+    "title": "Find Your Desert Mood",
+    "subtitle": "Every traveler seeks something different. What calls to you?",
+    "items": [
+      { "icon": "🔥", "title": "Adventure", "desc": "Adrenaline-fueled experiences" },
+      { "icon": "🌙", "title": "Peace",     "desc": "Tranquil desert escapes" },
+      { "icon": "✨", "title": "Luxury",    "desc": "Premium comfort meets nature" },
+      { "icon": "🧘", "title": "Spiritual", "desc": "Inner peace and reflection" }
+    ]
+  },
+  "wonders": {
+    "eyebrow": "Featured Destinations",
+    "title1": "Egypt's",
+    "title2": "Desert",
+    "title3": "Wonders",
+    "subtitle": "Discover the diverse landscapes that define Egypt's desert identity",
+    "viewAll": "View All Deserts",
+    "diffLabel": "Difficulty",
+    "learnMore": "Learn More"
+  },
+  "explore": {
+    "title": "Explore Deserts",
+    "subtitle": "Discover Egypt's extraordinary desert landscapes",
+    "filterTitle": "Filter Deserts",
+    "region": "Region",
+    "difficulty": "Difficulty",
+    "mood": "Mood",
+    "all": "All",
+    "showing": "Showing",
+    "deserts": "deserts"
+  },
+  "hiddenGems": {
+    "eyebrow": "Hidden Gems",
+    "title": "Egypt's Secret Treasures",
+    "subtitle": "Discover the secret treasures of Egypt's deserts, each with its own story waiting to be told",
+    "wishlist": "Add to Wishlist",
+    "learnMore": "Learn More"
+  },
+  "stays": {
+    "title": "Desert Stays",
+    "subtitle": "From luxury camps to traditional Bedouin experiences",
+    "all": "All",
+    "viewDetails": "View Details",
+    "perNight": "/night",
+    "filters": ["All","Luxury Camp","Eco Lodge","Traditional Camp","Hotel"]
+  },
+  "experiences": {
+    "eyebrow": "Desert Experiences",
+    "title": "Adventures Await",
+    "subtitle": "Choose from our curated collection of authentic desert experiences",
+    "bookNow": "Book Now",
+    "duration": "Duration",
+    "difficulty": "Difficulty",
+    "filters": ["All","Adventure","Cultural","Luxury","Experience"]
+  },
+  "payments": {
+    "title": "Payment Inquiry",
+    "subtitle": "Track and manage all your payment transactions",
+    "totalPaid": "Total Paid",
+    "pending": "Pending",
+    "totalTrans": "Total Transactions",
+    "searchPlaceholder": "Search by transaction ID, payment ID...",
+    "allStatuses": "All Statuses",
+    "allMethods": "All Methods",
+    "paid": "paid",
+    "pendingStatus": "pending",
+    "completePayment": "Complete Payment",
+    "paymentMethods": "Payment Methods"
+  },
+  "footer": {
+    "tagline": "Crafted for desert explorers.",
+    "copyright": "© 2026 Desertia. Crafted for desert explorers."
+  }
+}

@@ -1,0 +1,274 @@
+/* ── DESERTIA Design Tokens ── */
+:root {
+  /* Brand Gold */
+  --gold:        #C9A84C;
+  --gold-dark:   #A8873A;
+  --gold-light:  #E8C878;
+  --gold-subtle: rgba(201,168,76,0.12);
+
+  /* Light Mode */
+  --bg-page:    #FAF6EF;
+  --bg-surface: #FFFFFF;
+  --bg-muted:   #F0E8D8;
+  --bg-input:   #F5EFE4;
+
+  --border:     #E5DAC8;
+  --border-light: #EDE5D4;
+
+  /* Text */
+  --text-900: #1A1209;
+  --text-700: #3D2E1A;
+  --text-500: #6B5740;
+  --text-300: #9D8870;
+  --text-gold: #C9A84C;
+
+  /* Nav */
+  --nav-bg: rgba(250,246,239,0.96);
+  --nav-border: #E5DAC8;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 4px rgba(26,18,9,0.06);
+  --shadow-sm: 0 2px 10px rgba(26,18,9,0.08);
+  --shadow-md: 0 8px 30px rgba(26,18,9,0.10);
+  --shadow-lg: 0 16px 50px rgba(26,18,9,0.14);
+
+  /* Radius */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --r-pill: 100px;
+
+  /* Transition */
+  --ease: 0.25s cubic-bezier(0.4,0,0.2,1);
+
+  /* Fonts */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-sans:    'DM Sans', system-ui, sans-serif;
+  --font-ar:      'Noto Sans Arabic', 'DM Sans', sans-serif;
+}
+
+[data-theme='dark'] {
+  --bg-page:    #0E1E26;
+  --bg-surface: #162B36;
+  --bg-muted:   #1C3340;
+  --bg-input:   #1A2E3A;
+
+  --border:     #2C4858;
+  --border-light: #243E4E;
+
+  --nav-bg: rgba(14,30,38,0.96);
+  --nav-border: #2C4858;
+
+  --text-900: #F0EDE6;
+  --text-700: #C8BFB0;
+  --text-500: #8A7E72;
+  --text-300: #5A5048;
+
+  --shadow-xs: 0 1px 4px rgba(0,0,0,0.25);
+  --shadow-sm: 0 2px 10px rgba(0,0,0,0.35);
+  --shadow-md: 0 8px 30px rgba(0,0,0,0.45);
+  --shadow-lg: 0 16px 50px rgba(0,0,0,0.55);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+  color: var(--text-900);
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--ease), color var(--ease);
+  overflow-x: hidden;
+}
+[dir='rtl'] body { font-family: var(--font-ar); }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-muted); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ── Section Utility ── */
+.sec { padding: 80px 0; }
+.sec-sm { padding: 56px 0; }
+.sec-lg { padding: 100px 0; }
+
+/* ── Display / Section Headings ── */
+.display-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  color: var(--text-900);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.display-heading .gold {
+  color: var(--gold);
+  font-style: italic;
+}
+.sec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-500);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: var(--r-pill);
+  margin-bottom: 20px;
+}
+.sec-label::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ── Buttons ── */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 12px 26px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all var(--ease);
+  white-space: nowrap;
+}
+.btn-gold:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+  color: #fff;
+}
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: var(--r-pill);
+  padding: 12px 26px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all var(--ease);
+  white-space: nowrap;
+}
+.btn-dark:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.4);
+  color: #fff;
+}
+
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--r-pill);
+  padding: 9px 22px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all var(--ease);
+}
+.btn-outline-gold:hover {
+  background: var(--gold);
+  color: #fff;
+}
+
+/* ── Cards ── */
+.card-base {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+.card-base:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Difficulty Dots ── */
+.diff-easy    { color: #22C55E; }
+.diff-moderate { color: #F59E0B; }
+.diff-hard    { color: #EF4444; }
+
+/* ── Badge ── */
+.badge-verified {
+  background: #22C55E;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  letter-spacing: 0.3px;
+}
+.badge-eco {
+  background: #16A34A;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+}
+.badge-price {
+  background: var(--bg-surface);
+  color: var(--text-900);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Rating Badge ── */
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--gold);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes starTwinkle {
+  0%,100% { opacity:0.6; transform:scale(1); }
+  50%     { opacity:1;   transform:scale(1.2); }
+}
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50%     { transform:translateY(-8px); }
+}
+@keyframes scrollBounce {
+  0%,100% { transform:translateX(-50%) translateY(0); }
+  50%     { transform:translateX(-50%) translateY(7px); }
+}
+
+.anim-fade-up { animation: fadeUp 0.55s ease both; }

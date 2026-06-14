@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desertia Dashboard — Desert Tourism Egypt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SIDEBAR
+══════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">☀️</div>
+    <span>Desertia</span>
+  </div>
+
+  <nav class="nav-section">
+    <div class="nav-section-label">Main</div>
+
+    <div class="nav-item active" data-page="overview">
+      <span class="nav-icon">📊</span> Overview
+    </div>
+    <div class="nav-item" data-page="tourist-activity">
+      <span class="nav-icon">👥</span> Tourist Activity
+    </div>
+    <div class="nav-item" data-page="revenue-bookings">
+      <span class="nav-icon">💰</span> Revenue & Bookings
+    </div>
+    <div class="nav-item" data-page="destinations">
+      <span class="nav-icon">🏜</span> Destination Insights
+    </div>
+    <div class="nav-item" data-page="seasonal">
+      <span class="nav-icon">📅</span> Seasonal Trends
+    </div>
+    <div class="nav-item" data-page="map">
+      <span class="nav-icon">🗺</span> Map Visualization
+    </div>
+  </nav>
+
+  <nav class="nav-section">
+    <div class="nav-section-label">Data</div>
+    <div class="nav-item" data-page="bookings">
+      <span class="nav-icon">📋</span> Recent Bookings
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    © 2026 Desertia · v1.0.0
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════
+     MAIN
+══════════════════════════════════════════ -->
+<div class="main">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-title">
+      Desert Tourism <span>Egypt</span> — Analytics Dashboard
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-date" id="topbar-date"></span>
+      <span class="topbar-badge">Live</span>
+      <div class="topbar-avatar">DT</div>
+    </div>
+  </header>
+
+  <!-- ── 1. OVERVIEW ─────────────────────── -->
+  <section class="page-content active" id="page-overview">
+    <div class="section-header">
+      <h2>📊 Overview</h2>
+      <p>Key performance indicators for Egypt desert tourism</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid" id="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-left">
+          <div class="kpi-label">Total Tourists</div>
+          <div class="kpi-value" id="kpi-tourists">—</div>
+          <span class="kpi-change up" id="kpi-tourists-chg">—</span>
+        </div>
+        <div class="kpi-icon-box" style="background:rgba(201,168,76,.12)">👥</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-left">
+          <div class="kpi-label">Total Revenue</div>
+          <div class="kpi-value" id="kpi-revenue">—</div>
+          <span class="kpi-change up" id="kpi-revenue-chg">—</span>
+        </div>
+        <div class="kpi-icon-box" style="background:rgba(34,197,94,.12)">💵</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-left">
+          <div class="kpi-label">Total Bookings</div>
+          <div class="kpi-value" id="kpi-bookings">—</div>
+          <span class="kpi-change up" id="kpi-bookings-chg">—</span>
+        </div>
+        <div class="kpi-icon-box" style="background:rgba(59,130,246,.12)">📋</div>
+      </div>
+    </div>
+
+    <!-- Mini-charts row -->
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Monthly Visitor Trend</div>
+            <div class="chart-card-sub">Year 2024–2026 overview</div>
+          </div>
+          <span class="chart-badge">12 months</span>
+        </div>
+        <div class="chart-wrap"><canvas id="overview-line"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Booking Distribution</div>
+            <div class="chart-card-sub">By accommodation type</div>
+          </div>
+          <span class="chart-badge">2026</span>
+        </div>
+        <div class="chart-wrap"><canvas id="overview-pie"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 2. TOURIST ACTIVITY ─────────────── -->
+  <section class="page-content" id="page-tourist-activity">
+    <div class="section-header">
+      <h2>👥 Tourist Activity</h2>
+      <p>Monthly visitor trends and daily active user metrics</p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Monthly Visitors Trend</div>
+          <div class="chart-card-sub">Total tourists arriving per month in 2026</div>
+        </div>
+        <span class="chart-badge">Line Chart</span>
+      </div>
+      <div class="chart-wrap" style="height:260px"><canvas id="visitor-line"></canvas></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Active Users Per Day</div>
+          <div class="chart-card-sub">Average daily platform activity this week</div>
+        </div>
+        <span class="chart-badge">Bar Chart</span>
+      </div>
+      <div class="chart-wrap" style="height:220px"><canvas id="daily-bar"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ── 3. REVENUE & BOOKINGS ───────────── -->
+  <section class="page-content" id="page-revenue-bookings">
+    <div class="section-header">
+      <h2>💰 Revenue & Bookings</h2>
+      <p>Financial performance and booking breakdown</p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Revenue Per Month</div>
+          <div class="chart-card-sub">Total revenue generated monthly (USD)</div>
+        </div>
+        <span class="chart-badge">Bar Chart</span>
+      </div>
+      <div class="chart-wrap" style="height:260px"><canvas id="revenue-bar"></canvas></div>
+    </div>
+
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Booking Distribution</div>
+            <div class="chart-card-sub">Share by accommodation type</div>
+          </div>
+          <span class="chart-badge">Pie Chart</span>
+        </div>
+        <div class="chart-wrap"><canvas id="booking-pie"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Summary</div>
+            <div class="chart-card-sub">Booking type breakdown</div>
+          </div>
+        </div>
+        <div id="booking-summary" style="display:flex;flex-direction:column;gap:12px;margin-top:4px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 4. DESTINATION INSIGHTS ─────────── -->
+  <section class="page-content" id="page-destinations">
+    <div class="section-header">
+      <h2>🏜 Destination Insights</h2>
+      <p>Top desert destinations ranked by visitors and revenue</p>
+    </div>
+
+    <div class="dest-grid">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Popularity Comparison</div>
+            <div class="chart-card-sub">Total visitors by destination</div>
+          </div>
+          <span class="chart-badge">Bar Chart</span>
+        </div>
+        <div class="chart-wrap" style="height:260px"><canvas id="dest-bar"></canvas></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Top Destinations</div>
+            <div class="chart-card-sub">Ranked by visitor count</div>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:8px">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Destination</th>
+                <th>Visitors</th>
+                <th>Share</th>
+              </tr>
+            </thead>
+            <tbody id="dest-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 5. SEASONAL TRENDS ──────────────── -->
+  <section class="page-content" id="page-seasonal">
+    <div class="section-header">
+      <h2>📅 Seasonal Trends</h2>
+      <p>Best months for Egypt desert tourism — year-over-year comparison</p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Seasonal Visitor Trends</div>
+          <div class="chart-card-sub">2024 vs 2023 — monthly tourist arrivals</div>
+        </div>
+        <span class="chart-badge">Line Chart</span>
+      </div>
+      <div class="chart-wrap" style="height:280px"><canvas id="seasonal-line"></canvas></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Best Months to Visit</div>
+          <div class="chart-card-sub">Ranked by tourist arrivals</div>
+        </div>
+      </div>
+      <div id="month-ranking" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- ── 6. MAP VISUALIZATION ────────────── -->
+  <section class="page-content" id="page-map">
+    <div class="section-header">
+      <h2>🗺 Map Visualization</h2>
+      <p>Egypt desert destinations plotted geographically</p>
+    </div>
+
+    <div class="map-card">
+      <div class="chart-card-header" style="margin-bottom:0">
+        <div>
+          <div class="chart-card-title">Egypt Desert Destinations Map</div>
+          <div class="chart-card-sub">Interactive overview of tourist hotspots</div>
+        </div>
+        <span class="chart-badge">6 Destinations</span>
+      </div>
+      <div class="map-container" id="map-container">
+        <!-- SVG Egypt silhouette -->
+        <svg class="map-svg" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Egypt country shape (simplified) -->
+          <path d="M 180 80 L 620 70 L 680 120 L 740 200 L 760 340 L 680 500 L 560 560 L 420 575 L 180 560 L 120 440 L 100 280 L 130 150 Z"
+            fill="#C8A870" stroke="#A8883A" stroke-width="2" opacity="0.7"/>
+          <!-- Nile River -->
+          <path d="M 520 560 Q 500 480 490 400 Q 480 320 490 260 Q 500 200 530 160 Q 555 130 580 105"
+            stroke="#4A80C4" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
+          <!-- Nile Delta -->
+          <path d="M 490 260 Q 460 230 420 210 Q 460 230 490 200 Q 520 220 540 240"
+            stroke="#4A80C4" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4"/>
+          <!-- Suez Canal line -->
+          <line x1="620" y1="180" x2="640" y2="280" stroke="#4A80C4" stroke-width="2" opacity="0.4" stroke-dasharray="6,4"/>
+          <!-- Desert texture lines -->
+          <line x1="130" y1="200" x2="490" y2="180" stroke="rgba(160,120,60,.25)" stroke-width="1"/>
+          <line x1="120" y1="280" x2="480" y2="260" stroke="rgba(160,120,60,.25)" stroke-width="1"/>
+          <line x1="130" y1="360" x2="490" y2="340" stroke="rgba(160,120,60,.25)" stroke-width="1"/>
+          <line x1="140" y1="440" x2="500" y2="420" stroke="rgba(160,120,60,.25)" stroke-width="1"/>
+          <!-- Labels -->
+          <text x="300" y="320" fill="rgba(80,50,20,.4)" font-size="18" font-weight="700" font-family="sans-serif" text-anchor="middle">WESTERN DESERT</text>
+          <text x="620" y="350" fill="rgba(80,50,20,.4)" font-size="13" font-weight="700" font-family="sans-serif" text-anchor="middle">EASTERN</text>
+          <text x="620" y="368" fill="rgba(80,50,20,.4)" font-size="13" font-weight="700" font-family="sans-serif" text-anchor="middle">DESERT</text>
+          <text x="680" y="200" fill="rgba(80,50,20,.4)" font-size="13" font-weight="700" font-family="sans-serif" text-anchor="middle">SINAI</text>
+          <text x="310" y="520" fill="rgba(80,50,20,.4)" font-size="14" font-weight="700" font-family="sans-serif" text-anchor="middle">SAHARA</text>
+          <!-- Mediterranean Sea label -->
+          <text x="400" y="40" fill="rgba(74,128,196,.6)" font-size="15" font-family="sans-serif" text-anchor="middle">Mediterranean Sea</text>
+          <!-- Red Sea label -->
+          <text x="730" y="380" fill="rgba(74,128,196,.6)" font-size="12" font-family="sans-serif" text-anchor="middle" transform="rotate(90,730,380)">Red Sea</text>
+        </svg>
+
+        <!-- Pins injected by JS -->
+        <div id="map-pins"></div>
+
+        <!-- Legend -->
+        <div class="map-legend">
+          <div class="map-legend-title">Visitor Volume</div>
+          <div class="map-legend-item">
+            <div class="map-legend-dot" style="background:#C9A84C"></div> 30 000+
+          </div>
+          <div class="map-legend-item">
+            <div class="map-legend-dot" style="background:#A8873A"></div> 15 000–30 000
+          </div>
+          <div class="map-legend-item">
+            <div class="map-legend-dot" style="background:#6B5740"></div> &lt; 15 000
+          </div>
+        </div>
+      </div>
+
+      <!-- Destination stats below map -->
+      <div class="map-stats" id="map-stats"></div>
+    </div>
+  </section>
+
+  <!-- ── 7. RECENT BOOKINGS ──────────────── -->
+  <section class="page-content" id="page-bookings">
+    <div class="section-header">
+      <h2>📋 Recent Bookings</h2>
+      <p>Latest booking activity across all destinations</p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Latest Transactions</div>
+          <div class="chart-card-sub">Most recent booking records</div>
+        </div>
+        <span class="chart-badge" id="bookings-count">Loading…</span>
+      </div>
+      <div class="table-wrap" style="margin-top:12px">
+        <table>
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Tourist</th>
+              <th>Destination</th>
+              <th>Type</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /main -->
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

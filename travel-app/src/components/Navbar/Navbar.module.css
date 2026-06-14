@@ -1,0 +1,225 @@
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--nav-border);
+  transition: background var(--ease), box-shadow var(--ease);
+}
+.nav.scrolled { box-shadow: var(--shadow-sm); }
+
+.inner {
+  display: flex;
+  align-items: center;
+  height: 58px;
+  gap: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Logo ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 28px;
+  flex-shrink: 0;
+}
+[dir='rtl'] .logo { margin-right: 0; margin-left: 28px; }
+
+.logoIcon {
+  width: 32px; height: 32px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+}
+.logoText {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 1.5px;
+  color: var(--text-900);
+  text-transform: uppercase;
+}
+
+/* ── Nav Links ── */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  flex: 1;
+}
+.links a {
+  display: block;
+  padding: 6px 11px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-500);
+  border-radius: var(--r-sm);
+  transition: color var(--ease), background var(--ease);
+  white-space: nowrap;
+}
+.links a:hover { color: var(--text-900); background: var(--bg-muted); }
+.links a.active { color: var(--text-900); font-weight: 600; }
+
+/* ── Right Side ── */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.langBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-500);
+  cursor: pointer;
+  transition: all var(--ease);
+  white-space: nowrap;
+}
+.langBtn:hover { border-color: var(--gold); color: var(--gold); }
+
+.navBadge {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #EF4444; color: #fff;
+  font-size: 0.65rem; font-weight: 700;
+  width: 16px; height: 16px; border-radius: 50%;
+  margin-left: 4px; vertical-align: middle;
+}
+
+.notifBtn {
+  position: relative;
+  background: transparent; border: none;
+  color: var(--text-500); cursor: pointer;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  font-size: 1rem; text-decoration: none;
+}
+.notifBadge {
+  position: absolute; top: 2px; right: 2px;
+  background: #EF4444; color: #fff;
+  font-size: 0.6rem; font-weight: 700;
+  width: 14px; height: 14px; border-radius: 50%;
+  display: grid; place-items: center;
+}
+
+.signInBtn {
+  background: transparent;
+  border: none;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-500);
+  cursor: pointer;
+  transition: color var(--ease);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.signInBtn:hover { color: var(--text-900); }
+
+.getStartedBtn {
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 7px 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--ease);
+  white-space: nowrap;
+}
+.getStartedBtn:hover {
+  background: var(--gold-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(201,168,76,0.35);
+}
+
+.themeBtn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 34px; height: 34px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--text-500);
+  font-size: 0.85rem;
+  transition: all var(--ease);
+  flex-shrink: 0;
+}
+.themeBtn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-subtle); }
+
+/* ── Hamburger ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: auto;
+}
+[dir='rtl'] .hamburger { margin-left: 0; margin-right: auto; }
+.hamburger span {
+  display: block;
+  width: 20px; height: 2px;
+  background: var(--text-500);
+  border-radius: 2px;
+  transition: all var(--ease);
+}
+
+/* ── Mobile Menu ── */
+.mobileMenu {
+  display: none;
+  flex-direction: column;
+  padding: 10px 24px 16px;
+  border-top: 1px solid var(--border);
+  gap: 2px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.mobileMenu.open { display: flex; }
+.mobileMenu a {
+  padding: 9px 12px;
+  font-size: 0.9rem;
+  color: var(--text-500);
+  border-radius: var(--r-sm);
+  transition: all var(--ease);
+  font-weight: 500;
+}
+.mobileMenu a:hover { color: var(--text-900); background: var(--bg-muted); }
+.mobileRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 0;
+}
+
+@media (max-width: 1024px) {
+  .links { display: none; }
+  .right .signInBtn,
+  .right .getStartedBtn { display: none; }
+  .hamburger { display: flex; }
+}
+@media (max-width: 640px) {
+  .notifBtn { display: none; }
+}
+@media (max-width: 480px) {
+  .logoText { display: none; }
+}
